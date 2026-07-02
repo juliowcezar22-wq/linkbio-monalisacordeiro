@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dra. Raísa Santos | Biomédica Esteta</title>
+  <meta name="description" content="Dra. Raísa Santos, Biomédica Esteta. Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
+  <meta name="theme-color" content="#656646">
+  <meta name="author" content="Dra. Raísa Santos">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dra. Raísa Santos | Biomédica Esteta">
+  <meta property="og:description" content="Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dra. Raísa Santos | Biomédica Esteta">
+  <meta name="twitter:description" content="Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
+  <meta name="twitter:image" content="assets/images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="card" role="document">
+
+    <!-- 1. Barra superior -->
+    <header class="topbar">
+      <span class="topbar__left" data-nome-curto>DRA. RAÍSA SANTOS</span>
+      <span class="topbar__right" data-subtitulo>BIOMÉDICA ESTETA</span>
+    </header>
+
+    <main>
+      <!-- 2. Hero -->
+      <section class="hero" aria-label="Foto da Dra. Raísa Santos">
+        <div class="hero__media" data-hero>
+          <!-- imagem injetada via JS; fallback de placeholder abaixo -->
+        </div>
+      </section>
+
+      <!-- 3. Bloco do nome (logo da marca; fallback de texto via JS) -->
+      <section class="nome" data-nome-bloco aria-label="Raísa Santos — Biomédica Esteta">
+        <h1 class="nome__titulo" data-nome>Raísa Santos</h1>
+        <p class="nome__subtitulo" data-subtitulo>BIOMÉDICA ESTETA</p>
+      </section>
+
+      <!-- 4. Pill central -->
+      <div class="pill-wrap">
+        <span class="pill">Acesse meus links</span>
+      </div>
+
+      <!-- 5. Botões principais -->
+      <nav class="links" aria-label="Meus links" data-botoes>
+        <!-- botões injetados via JS -->
+      </nav>
+
+      <!-- 6. Sobre mim -->
+      <section class="sobre" aria-labelledby="sobre-titulo">
+        <h2 class="secao-titulo" id="sobre-titulo">Sobre <em>mim</em></h2>
+        <div class="sobre__texto" data-sobre></div>
+      </section>
+
+      <!-- Imagem da Dra em atendimento + antes/depois (logo abaixo do Sobre) -->
+      <section class="depoimento" aria-label="Dra. Raísa em atendimento e resultados" data-depoimento-secao hidden>
+        <img class="depoimento__img" data-depoimento alt="">
+      </section>
+
+      <!-- 8. Titulações -->
+      <section class="titulacoes" aria-labelledby="tit-titulo">
+        <h2 class="secao-titulo" id="tit-titulo">Titulações</h2>
+        <ul class="titulacoes__lista" data-titulacoes></ul>
+      </section>
+    </main>
+
+    <!-- 9. Rodapé -->
+    <footer class="rodape">
+      <div class="rodape__monograma" data-logo-rodape aria-hidden="true">RS</div>
+      <!-- Assinatura ocultada: a logo do rodapé já contém o nome e "BIOMÉDICA ESTETA".
+           Para reativar, descomente a linha abaixo. -->
+      <!-- <p class="rodape__assinatura" data-assinatura>DRA. RAÍSA SANTOS · BIOMÉDICA ESTETA</p> -->
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

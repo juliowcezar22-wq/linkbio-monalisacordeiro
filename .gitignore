@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependências (não usadas em produção — projeto é estático)
+node_modules/
+
+# Vercel
+.vercel
