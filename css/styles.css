@@ -346,6 +346,186 @@ body::before {
 }
 
 /* =========================================================
+   Página Procedimentos (procedimentos.html)
+   ========================================================= */
+
+/* a. Barra superior sólida (voltar + nome) */
+.topbar-proc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--olive);
+  color: var(--cream);
+}
+.topbar-proc__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  transition: opacity 0.15s ease;
+}
+.topbar-proc__back:hover,
+.topbar-proc__back:focus-visible { opacity: 0.82; outline: none; }
+.topbar-proc__back:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.topbar-proc__back svg { width: 18px; height: 18px; display: block; }
+.topbar-proc__name {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sand);
+}
+
+/* b. Intro */
+.proc-intro {
+  padding: 28px var(--space) 6px;
+  text-align: center;
+}
+.proc-intro__titulo {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--brown);
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.proc-intro__texto {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  font-weight: 300;
+  color: var(--brown);
+}
+
+/* c. Grupo + rótulo de categoria */
+.proc-grupo { padding: 20px var(--space) 4px; }
+.proc-categoria {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin: 4px 0 14px;
+}
+
+/* d. Card do procedimento */
+.proc-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background-color: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.proc-card:last-child { margin-bottom: 0; }
+.proc-card__icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.proc-card__icon svg { width: 24px; height: 24px; display: block; }
+.proc-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.proc-card__nome {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--brown);
+  margin: 0;
+}
+.proc-card__desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--brown);
+}
+
+/* CTA de WhatsApp dentro do card */
+.cta-wpp {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 2px;
+  padding: 10px 18px;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.cta-wpp:hover,
+.cta-wpp:focus-visible {
+  background-color: var(--terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(112, 51, 14, 0.28);
+  outline: none;
+}
+.cta-wpp:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.cta-wpp svg { width: 18px; height: 18px; display: block; flex: 0 0 auto; }
+
+/* e. CTA final grande */
+.cta-final-wrap { padding: 26px var(--space) 10px; }
+.cta-final {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 16px 20px;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15.5px;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.cta-final:hover,
+.cta-final:focus-visible {
+  background-color: var(--terracotta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(112, 51, 14, 0.30);
+  outline: none;
+}
+.cta-final:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.cta-final svg { width: 24px; height: 24px; display: block; flex: 0 0 auto; }
+
+/* =========================================================
    Animações
    ========================================================= */
 
@@ -387,12 +567,27 @@ body::before {
 .titulacoes  { animation-delay: 0.30s; }
 .rodape      { animation-delay: 0.30s; }
 
+/* Entrada suave da página de procedimentos */
+.proc-intro,
+.proc-grupo,
+.cta-final-wrap {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.proc-intro { animation-delay: 0.05s; }
+.proc-grupo:nth-of-type(1) { animation-delay: 0.14s; }
+.proc-grupo:nth-of-type(2) { animation-delay: 0.22s; }
+.proc-grupo:nth-of-type(3) { animation-delay: 0.30s; }
+.cta-final-wrap { animation-delay: 0.34s; }
+
 /* Respeitar quem prefere menos movimento: sem entradas, sem brilho, sem lift */
 @media (prefers-reduced-motion: reduce) {
   .topbar, .hero, .nome, .pill-wrap, .links .btn,
-  .sobre, .depoimento, .titulacoes, .rodape {
+  .sobre, .depoimento, .titulacoes, .rodape,
+  .proc-intro, .proc-grupo, .cta-final-wrap {
     animation: none;
   }
+  .cta-wpp, .cta-final { transition: none; }
+  .cta-wpp:hover, .cta-final:hover { transform: none; }
   .btn::after { animation: none; display: none; }
   .btn { transition: none; }
   .btn:hover, .btn:focus-visible { transform: none; }

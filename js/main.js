@@ -26,7 +26,7 @@ const CONFIG = {
   // (com o "9" na frente). Confirmar se o certo é 5575 9 8227-8391 → 5575982278391.
   botoes: [
     { texto: "Agende sua avaliação",    icone: "agenda",    url: "https://wa.me/557582278391?text=Ol%C3%A1!%20Vim%20pela%20bio%20do%20seu%20Instagram%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o." },
-    { texto: "Procedimentos & valores", icone: "estrela",   url: "https://wa.me/557582278391?text=Ol%C3%A1!%20Vim%20pela%20bio%20do%20seu%20Instagram%20e%20quero%20saber%20sobre%20os%20procedimentos%20e%20valores." },
+    { texto: "Procedimentos",           icone: "estrela",   url: "procedimentos.html" },
     { texto: "Localização da clínica",  icone: "local",     url: "https://maps.app.goo.gl/CYy24ex3T9zwJ6tQ7" },
     { texto: "Instagram",               icone: "instagram", url: "https://instagram.com/draraisasantos_" }
   ],
