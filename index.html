@@ -1,57 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Dra. Raísa Santos | Biomédica Esteta</title>
-  <meta name="description" content="Dra. Raísa Santos, Biomédica Esteta. Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
-  <meta name="theme-color" content="#656646">
-  <meta name="author" content="Dra. Raísa Santos">
+  <title>Dra. Mona Lisa Cordeiro | Especialista em Dentística</title>
+  <meta name="description"
+    content="Dra. Mona Lisa Cordeiro, cirurgiã-dentista. Mestre e Doutora, Especialista em Dentística. Há mais de 13 anos transformando sorrisos. Agende sua avaliação.">
+  <meta name="theme-color" content="#1B2A47">
+  <meta name="author" content="Dra. Mona Lisa Cordeiro">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Dra. Raísa Santos | Biomédica Esteta">
-  <meta property="og:description" content="Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
+  <meta property="og:title" content="Dra. Mona Lisa Cordeiro | Especialista em Dentística">
+  <meta property="og:description" content="Sorrisos naturais com técnica, precisão e estética. Agende sua avaliação.">
   <meta property="og:locale" content="pt_BR">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dra. Raísa Santos | Biomédica Esteta">
-  <meta name="twitter:description" content="Beleza natural com técnica, segurança e sensibilidade. Agende sua avaliação.">
+  <meta name="twitter:title" content="Dra. Mona Lisa Cordeiro | Especialista em Dentística">
+  <meta name="twitter:description" content="Sorrisos naturais com técnica, precisão e estética. Agende sua avaliação.">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
   <div class="card" role="document">
 
     <!-- 1. Barra superior -->
     <header class="topbar">
-      <span class="topbar__left" data-nome-curto>DRA. RAÍSA SANTOS</span>
-      <span class="topbar__right" data-subtitulo>BIOMÉDICA ESTETA</span>
+      <span class="topbar__left" data-nome-curto>DRA. MONA LISA CORDEIRO</span>
+      <span class="topbar__right" data-subtitulo>ESPECIALISTA EM DENTÍSTICA</span>
     </header>
 
     <main>
       <!-- 2. Hero -->
-      <section class="hero" aria-label="Foto da Dra. Raísa Santos">
+      <section class="hero" aria-label="Foto da Dra. Mona Lisa Cordeiro">
         <div class="hero__media" data-hero>
           <!-- imagem injetada via JS; fallback de placeholder abaixo -->
         </div>
       </section>
 
       <!-- 3. Bloco do nome (logo da marca; fallback de texto via JS) -->
-      <section class="nome" data-nome-bloco aria-label="Raísa Santos — Biomédica Esteta">
-        <h1 class="nome__titulo" data-nome>Raísa Santos</h1>
-        <p class="nome__subtitulo" data-subtitulo>BIOMÉDICA ESTETA</p>
+      <section class="nome" data-nome-bloco aria-label="Mona Lisa Cordeiro, Especialista em Dentística">
+        <h1 class="nome__titulo" data-nome>Mona Lisa Cordeiro</h1>
+        <p class="nome__subtitulo" data-subtitulo>ESPECIALISTA EM DENTÍSTICA</p>
       </section>
 
       <!-- 4. Pill central -->
@@ -71,8 +76,15 @@
       </section>
 
       <!-- Imagem da Dra em atendimento + antes/depois (logo abaixo do Sobre) -->
-      <section class="depoimento" aria-label="Dra. Raísa em atendimento e resultados" data-depoimento-secao hidden>
+      <section class="depoimento" aria-label="Dra. Mona Lisa em atendimento e resultados" data-depoimento-secao hidden>
         <img class="depoimento__img" data-depoimento alt="">
+      </section>
+
+      <!-- 7b. Carrossel de resultados — sobrepõe o rodapé da foto acima -->
+      <section class="carrossel" aria-label="Resultados de tratamentos" data-carrossel-secao hidden>
+        <div class="carrossel__viewport">
+          <ul class="carrossel__track" data-carrossel></ul>
+        </div>
       </section>
 
       <!-- 8. Titulações -->
@@ -84,14 +96,13 @@
 
     <!-- 9. Rodapé -->
     <footer class="rodape">
-      <div class="rodape__monograma" data-logo-rodape aria-hidden="true">RS</div>
-      <!-- Assinatura ocultada: a logo do rodapé já contém o nome e "BIOMÉDICA ESTETA".
-           Para reativar, descomente a linha abaixo. -->
-      <!-- <p class="rodape__assinatura" data-assinatura>DRA. RAÍSA SANTOS · BIOMÉDICA ESTETA</p> -->
+      <div class="rodape__monograma" data-logo-rodape aria-hidden="true">MC</div>
+      <!-- Assinatura sob o monograma. Para ocultar, comente a linha abaixo. -->
     </footer>
 
   </div>
 
   <script src="js/main.js"></script>
 </body>
+
 </html>

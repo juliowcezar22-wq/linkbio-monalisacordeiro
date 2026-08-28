@@ -1,78 +1,96 @@
 /* =========================================================================
+   Entrada da página sempre no topo. O navegador restaura a posição de
+   rolagem ao recarregar/voltar, o que fazia a página abrir no meio.
+   ========================================================================= */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("load", () => window.scrollTo(0, 0));
+
+/* =========================================================================
    FONTE ÚNICA DA VERDADE — página de Procedimentos
    Edite apenas WHATSAPP e o objeto PROCEDIMENTOS abaixo.
    Nenhum preço é exibido (decisão de marca).
    ========================================================================= */
 
-// Número de destino de TODAS as conversas desta página (formato wa.me).
-// ATENÇÃO: confirmar o número — o atual tem 8 dígitos após o DDD; celular BR
-// costuma ter 9 (com o "9" na frente) → provável 5575982278391.
-const WHATSAPP = "https://wa.me/557582278391";
+// WhatsApp de atendimento da clínica.
+const WHATSAPP = "https://wa.me/557581483156";
 
+// Lista montada a partir dos destaques do Instagram @dramonalisacordeiro
+// (cerâmica, lentes, resina, cirurgia) e da especialidade dela, Dentística.
+// CONFIRMAR com a Dra. antes de publicar: nomes, escopo e o que ela não faz.
 const PROCEDIMENTOS = {
   intro:
-    "Cada procedimento é pensado para realçar a sua beleza natural com técnica, segurança e um olhar atento ao que te faz única. Escolha abaixo e agende sua consulta — o plano ideal é sempre definido pessoalmente, respeitando a sua essência.",
+    "Cada tratamento é planejado para o seu rosto, a sua mordida e a sua rotina, com técnica, materiais de qualidade e um resultado que parece natural. Escolha abaixo e agende sua avaliação: o plano ideal é sempre definido pessoalmente.",
 
-  // icone: uma das chaves de ICONS (rosto, brilho, seringa, gota, colageno, firmeza, corpo, skincare)
+  // icone: uma das chaves de ICONS (dente, lente, clareamento, resina,
+  // coroa, cirurgia, sorriso, protese)
   grupos: [
     {
-      categoria: "Rosto & Harmonização",
+      categoria: "Estética do Sorriso",
       itens: [
-        { nome: "Harmonização facial", icone: "rosto",
-          descricao: "Equilíbrio e proporção dos seus traços, de forma natural e personalizada para o seu rosto." },
-        { nome: "Toxina botulínica", icone: "seringa",
-          descricao: "Suaviza linhas de expressão e previne rugas, preservando a naturalidade dos seus movimentos." },
-        { nome: "Preenchimento com ácido hialurônico", icone: "gota",
-          descricao: "Restaura volumes, contornos e hidratação em pontos estratégicos do rosto." }
+        { nome: "Lentes de contato dental", icone: "lente",
+          descricao: "Laminados ultrafinos em cerâmica que corrigem forma, cor e alinhamento com aparência natural." },
+        { nome: "Facetas em resina", icone: "resina",
+          descricao: "Reconstrução estética em resina composta, feita na própria consulta e com desgaste mínimo." },
+        { nome: "Clareamento dental", icone: "clareamento",
+          descricao: "Protocolo seguro para devolver o brilho natural dos dentes, com acompanhamento profissional." }
       ]
     },
     {
-      categoria: "Colágeno & Firmeza",
+      categoria: "Dentística Restauradora",
       itens: [
-        { nome: "Bioestimulador de colágeno", icone: "colageno",
-          descricao: "Estimula a produção natural de colágeno, devolvendo firmeza e viço à pele ao longo do tempo." },
-        { nome: "Fios de sustentação", icone: "firmeza",
-          descricao: "Efeito lifting que redefine o contorno e promove sustentação de forma discreta." }
+        { nome: "Restaurações em resina", icone: "dente",
+          descricao: "Devolvem função, forma e estética ao dente, com cor trabalhada para desaparecer no sorriso." },
+        { nome: "Reanatomização dental", icone: "sorriso",
+          descricao: "Reequilibra o formato e a proporção dos dentes, harmonizando o conjunto do sorriso." }
       ]
     },
     {
-      categoria: "Pele & Corpo",
+      categoria: "Reabilitação & Cirurgia",
       itens: [
-        { nome: "Skinbooster & revitalização", icone: "brilho",
-          descricao: "Hidratação profunda que devolve brilho, textura macia e aquele aspecto saudável à pele." },
-        { nome: "Limpeza de pele profunda", icone: "skincare",
-          descricao: "Higienização, renovação e cuidado para uma pele limpa, equilibrada e luminosa." },
-        { nome: "Procedimentos corporais", icone: "corpo",
-          descricao: "Protocolos para firmeza, contorno e cuidado da pele do corpo, alinhados ao seu objetivo." }
+        { nome: "Coroas e próteses em cerâmica", icone: "coroa",
+          descricao: "Reabilitação de dentes comprometidos com cerâmica de alta resistência e estética." },
+        { nome: "Cirurgia gengival", icone: "cirurgia",
+          descricao: "Ajuste do contorno da gengiva para equilibrar a proporção entre gengiva e dentes." }
       ]
     }
   ],
 
   // Mensagem do CTA final (dúvidas gerais).
-  mensagemDuvidas: "Oi Dra. Raísa! Gostaria de tirar minhas dúvidas e agendar uma consulta."
+  mensagemDuvidas: "Oi Dra. Mona Lisa! Gostaria de tirar minhas dúvidas e agendar uma avaliação."
 };
 
 /* =========================================================================
-   Ícones SVG inline (mesmo sistema da home). Herdam a cor do texto.
+   Ícones — Phosphor Icons, peso Light (MIT). Embutidos inline: nenhuma
+   biblioteca é carregada em runtime. https://phosphoricons.com
+   Todos herdam a cor do texto via fill="currentColor".
    ========================================================================= */
 const ICONS = {
-  rosto: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8.8 14.5c1.6 1.4 4.8 1.4 6.4 0"/></svg>`,
+  // tooth (Phosphor Light)
+  dente: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M170.23,69.57,144.16,80l26.07,10.43a6,6,0,1,1-4.46,11.14L128,86.46,90.23,101.57a6,6,0,0,1-7.8-3.35,6,6,0,0,1,3.34-7.79L111.84,80,85.77,69.57a6,6,0,0,1,4.46-11.14L128,73.53l37.77-15.1a6,6,0,1,1,4.46,11.14ZM222,79.75c0,42.45-7.91,74.9-14.59,94.64-8.59,25.41-20.22,44.74-31.91,53a13.7,13.7,0,0,1-13.94,1.23,14.1,14.1,0,0,1-8-11.69c-1.13-15.33-5.87-51-25.52-51s-24.39,35.64-25.52,51a14.1,14.1,0,0,1-14,13,13.69,13.69,0,0,1-8-2.58c-11.69-8.29-23.32-27.62-31.91-53C41.91,154.65,34,122.2,34,79.75A54,54,0,0,1,88,26h80A54,54,0,0,1,222,79.75Zm-12,0A42,42,0,0,0,168,38H88A42,42,0,0,0,46,79.76c-.07,73.93,24.69,126,41.44,137.88a1.77,1.77,0,0,0,1.88.15,2,2,0,0,0,1.19-1.71C93.46,176,106.77,154,128,154s34.54,22,37.49,62.09a2,2,0,0,0,1.19,1.71,1.77,1.77,0,0,0,1.88-.15C185.31,205.74,210.07,153.69,210,79.76Z"/></svg>`,
 
-  brilho: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l1.7 4.9 4.9 1.7-4.9 1.7L12 15.6l-1.7-4.9L5.4 9l4.9-1.7z"/><path d="M18.5 14.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>`,
+  // diamond (Phosphor Light)
+  lente: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.92,118.14,137.86,22.08a14,14,0,0,0-19.72,0L22.08,118.14a14,14,0,0,0,0,19.72l96.06,96.06h0a14,14,0,0,0,19.72,0l96-96.06a13.94,13.94,0,0,0,0-19.72Zm-8.49,11.24-96.05,96.06a2,2,0,0,1-2.76,0L30.57,129.38a2,2,0,0,1,0-2.76l96.05-96.06a2,2,0,0,1,2.76,0l96.05,96.06a2,2,0,0,1,0,2.76Z"/></svg>`,
 
-  seringa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 3l3.5 3.5"/><path d="M19.7 5.2L9 15.9"/><path d="M15.8 6.7l1.5 1.5"/><path d="M13.3 9.2l1.5 1.5"/><path d="M10.8 11.7l1.5 1.5"/><path d="M9 15.9l-3.4 3.4"/><path d="M5.6 19.3L4 20.9"/></svg>`,
+  // sparkle (Phosphor Light)
+  clareamento: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg>`,
 
-  gota: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.2 4.1 5.6 6.8 5.6 9.9a5.6 5.6 0 0 1-11.2 0C6.4 10 8.8 7.3 12 3.2z"/></svg>`,
+  // stack (Phosphor Light)
+  resina: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.18,173a6,6,0,0,1-2.16,8.2l-96,56a6,6,0,0,1-6,0l-96-56a6,6,0,0,1,6-10.36l93,54.23,93-54.23A6,6,0,0,1,229.18,173ZM221,122.82l-93,54.23L35,122.82a6,6,0,0,0-6,10.36l96,56a6,6,0,0,0,6,0l96-56a6,6,0,0,0-6-10.36ZM26,80a6,6,0,0,1,3-5.18l96-56a6,6,0,0,1,6,0l96,56a6,6,0,0,1,0,10.36l-96,56a6,6,0,0,1-6,0l-96-56A6,6,0,0,1,26,80Zm17.91,0L128,129.05,212.09,80,128,31Z"/></svg>`,
 
-  colageno: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l7.6 4.4v8.8L12 20.8 4.4 16.4V7.6z"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>`,
+  // crown (Phosphor Light)
+  coroa: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M246,80a26,26,0,1,0-46.6,15.84l-29.83,36.72-26-59.76a26,26,0,1,0-31.16,0l-26,59.76L56.6,95.84a26,26,0,1,0-22.36,10.09L49,194.3A14,14,0,0,0,62.78,206H193.22A14,14,0,0,0,207,194.3l14.73-88.37A26,26,0,0,0,246,80ZM128,38a14,14,0,1,1-14,14A14,14,0,0,1,128,38ZM22,80A14,14,0,1,1,36,94,14,14,0,0,1,22,80ZM195.2,192.33a2,2,0,0,1-2,1.67H62.78a2,2,0,0,1-2-1.67L46.08,104l1.22-.55,36,44.36A6,6,0,0,0,88,150a5.52,5.52,0,0,0,.81-.06,6,6,0,0,0,4.69-3.55l29.92-68.8a25.79,25.79,0,0,0,9.16,0l29.92,68.8a6,6,0,0,0,4.69,3.55,5.52,5.52,0,0,0,.81.06,6,6,0,0,0,4.66-2.22l36-44.36,1.22.55ZM220,94a14,14,0,1,1,14-14A14,14,0,0,1,220,94Z"/></svg>`,
 
-  firmeza: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12"/><path d="M12 20V8.5"/><path d="M7.5 13l4.5-4.5 4.5 4.5"/></svg>`,
+  // pen-nib (Phosphor Light)
+  cirurgia: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M246,92.68a13.94,13.94,0,0,0-4.1-9.9L173.21,14.1a14,14,0,0,0-19.8,0L124.68,42.83,66.22,64.76a14,14,0,0,0-8.9,10.8L34.08,215A6,6,0,0,0,40,222a6.61,6.61,0,0,0,1-.08l139.44-23.24a14,14,0,0,0,10.81-8.9l21.92-58.46,28.74-28.74A13.92,13.92,0,0,0,246,92.68Zm-66,92.89a2,2,0,0,1-1.54,1.27L57.49,207l52.87-52.88a26,26,0,1,0-8.48-8.48L49,198.53l20.17-121A2,2,0,0,1,70.43,76l56.06-21L201,129.51ZM110,132a14,14,0,1,1,14,14A14,14,0,0,1,110,132ZM233.41,94.1,208,119.51,136.48,48,161.9,22.58a2,2,0,0,1,2.83,0l68.68,68.69a2,2,0,0,1,0,2.83Z"/></svg>`,
 
-  corpo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7v7.5"/><path d="M6.8 10.2L12 9l5.2 1.2"/><path d="M8.8 20.5L12 14.5l3.2 6"/></svg>`,
+  // smiley (Phosphor Light)
+  sorriso: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.19,155c-9.92,17.16-26.39,27-45.19,27s-35.27-9.84-45.19-27a6,6,0,0,1,10.38-6c7.84,13.54,20.2,21,34.81,21s27-7.46,34.81-21a6,6,0,1,1,10.38,6ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128ZM92,118a10,10,0,1,0-10-10A10,10,0,0,0,92,118Zm72-20a10,10,0,1,0,10,10A10,10,0,0,0,164,98Z"/></svg>`,
 
-  skincare: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="10" height="12" rx="2.2"/><path d="M10 9V6.6A1.6 1.6 0 0 1 11.6 5h.8A1.6 1.6 0 0 1 14 6.6V9"/><path d="M10.8 3h2.4"/><path d="M9.5 13h5"/></svg>`,
+  // tooth (Phosphor Light)
+  protese: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M170.23,69.57,144.16,80l26.07,10.43a6,6,0,1,1-4.46,11.14L128,86.46,90.23,101.57a6,6,0,0,1-7.8-3.35,6,6,0,0,1,3.34-7.79L111.84,80,85.77,69.57a6,6,0,0,1,4.46-11.14L128,73.53l37.77-15.1a6,6,0,1,1,4.46,11.14ZM222,79.75c0,42.45-7.91,74.9-14.59,94.64-8.59,25.41-20.22,44.74-31.91,53a13.7,13.7,0,0,1-13.94,1.23,14.1,14.1,0,0,1-8-11.69c-1.13-15.33-5.87-51-25.52-51s-24.39,35.64-25.52,51a14.1,14.1,0,0,1-14,13,13.69,13.69,0,0,1-8-2.58c-11.69-8.29-23.32-27.62-31.91-53C41.91,154.65,34,122.2,34,79.75A54,54,0,0,1,88,26h80A54,54,0,0,1,222,79.75Zm-12,0A42,42,0,0,0,168,38H88A42,42,0,0,0,46,79.76c-.07,73.93,24.69,126,41.44,137.88a1.77,1.77,0,0,0,1.88.15,2,2,0,0,0,1.19-1.71C93.46,176,106.77,154,128,154s34.54,22,37.49,62.09a2,2,0,0,0,1.19,1.71,1.77,1.77,0,0,0,1.88-.15C185.31,205.74,210.07,153.69,210,79.76Z"/></svg>`,
 
-  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 1.9a8.1 8.1 0 0 1 6.9 12.4l-.2.3.8 2.9-3-.8-.3.2A8.1 8.1 0 1 1 12 3.9zm-3 4c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.8.5-.1 1.6-.7 1.9-1.4.2-.7.2-1.2.1-1.4l-.6-.3-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.6-2.4-1.5-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.3.1-.5l.4-.5.3-.5v-.5l-.8-2c-.2-.5-.4-.4-.6-.4z"/></svg>`
+  // whatsapp-logo (Phosphor Light)
+  whatsapp: `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M186.68,146.63l-32-16a6,6,0,0,0-6,.38L133,141.46A42.49,42.49,0,0,1,114.54,123L125,107.33a6,6,0,0,0,.38-6l-16-32A6,6,0,0,0,104,66a38,38,0,0,0-38,38,86.1,86.1,0,0,0,86,86,38,38,0,0,0,38-38A6,6,0,0,0,186.68,146.63ZM152,178a74.09,74.09,0,0,1-74-74,26,26,0,0,1,22.42-25.75l12.66,25.32-10.39,15.58a6,6,0,0,0-.54,5.63,54.43,54.43,0,0,0,29.07,29.07,6,6,0,0,0,5.63-.54l15.58-10.39,25.32,12.66A26,26,0,0,1,152,178ZM128,26A102,102,0,0,0,38.35,176.69L26.73,211.56a14,14,0,0,0,17.71,17.71l34.87-11.62A102,102,0,1,0,128,26Zm0,192a90,90,0,0,1-45.06-12.08,6.09,6.09,0,0,0-3-.81,6.2,6.2,0,0,0-1.9.31L40.65,217.88a2,2,0,0,1-2.53-2.53L50.58,178a6,6,0,0,0-.5-4.91A90,90,0,1,1,128,218Z"/></svg>`
 };
 
 /* =========================================================================
@@ -106,7 +124,7 @@ const ICONS = {
         const iconSpan = document.createElement("span");
         iconSpan.className = "proc-card__icon";
         iconSpan.setAttribute("aria-hidden", "true");
-        iconSpan.innerHTML = ICONS[item.icone] || ICONS.brilho;
+        iconSpan.innerHTML = ICONS[item.icone] || ICONS.dente;
 
         const body = document.createElement("div");
         body.className = "proc-card__body";
@@ -122,7 +140,7 @@ const ICONS = {
         const cta = document.createElement("a");
         cta.className = "cta-wpp";
         cta.href = waLink(
-          `Oi Dra. Raísa! Tenho interesse em ${item.nome} e gostaria de agendar uma consulta.`
+          `Oi Dra. Mona Lisa! Tenho interesse em ${item.nome} e gostaria de agendar uma avaliação.`
         );
         cta.target = "_blank";
         cta.rel = "noopener noreferrer";

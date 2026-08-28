@@ -8,3 +8,7 @@ node_modules/
 
 # Vercel
 .vercel
+
+# Instalado por engano (npm install force) — o projeto é estático e não usa npm.
+package.json
+package-lock.json
