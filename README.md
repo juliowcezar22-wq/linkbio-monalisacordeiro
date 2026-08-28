@@ -212,8 +212,10 @@ sips -c <lado> <lado> --resampleHeightWidthMax 480 -s format jpeg -s formatOptio
 - [ ] **Titulações** — as quatro atuais vieram da bio oficial (Mestre e Doutora,
       Especialista em Dentística, +13 anos, professora em cursos). Confirmar com a Dra.
       e **acrescentar o número do CRO**, que não foi possível verificar.
-- [ ] **Lista de procedimentos** — montada a partir dos destaques do Instagram
-      (cerâmica, lentes, resina, cirurgia). Confirmar escopo e o que ela **não** faz.
+- [ ] **Lista de procedimentos** — a base foi **inferida** da especialidade, não de
+      uma fonte sobre ela; confirmar item a item e o que ela **não** faz.
+      Confirmados pelo cliente: implante dentário, harmonização orofacial e
+      odontopediatria.
 - [ ] **Endereço da clínica** — encontrado em registro público: Av. Getúlio Vargas, 792,
       sala 606, Ed. Ícone Tower, Centro, Feira de Santana/BA. Não há botão de localização
       hoje (foi removido de propósito). Confirmar antes de reativar.

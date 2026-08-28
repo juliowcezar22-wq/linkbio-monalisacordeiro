@@ -114,7 +114,7 @@ A fonte única da verdade é o objeto `CONFIG` no topo de `js/main.js` e o par `
 
 **Phosphor Icons, peso Light** (MIT), embutidos inline nos objetos `ICONS` — nenhuma biblioteca é carregada em runtime, então a regra de "sem dependências externas" continua valendo. Todos usam `fill="currentColor"` e herdam a cor do texto.
 
-Home: `agenda`, `estrela`, `local`, `instagram`, `cursos`, `selo`. Procedimentos: `dente`, `lente`, `clareamento`, `resina`, `coroa`, `cirurgia`, `sorriso`, `protese`, `whatsapp`.
+Home: `agenda`, `estrela`, `local`, `instagram`, `cursos`, `selo`. Procedimentos: `dente`, `lente`, `clareamento`, `resina`, `coroa`, `cirurgia`, `sorriso`, `protese`, `implante`, `harmonizacao`, `odontopediatria`, `whatsapp`.
 
 Para trocar um ícone, pegue o SVG em [phosphoricons.com](https://phosphoricons.com) no peso Light e substitua o conteúdo da chave. Mantenha o peso Light: pesos mais grossos quebram a leveza da marca.
 
